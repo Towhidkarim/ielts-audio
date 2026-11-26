@@ -1,6 +1,8 @@
 """Gemini API (Google AI Studio key) adapter, via REST."""
 from __future__ import annotations
 
+import os
+
 import requests
 
 from .base import JudgeClient, JudgeError, fatal
@@ -21,6 +23,10 @@ class GeminiJudge(JudgeClient):
                 "maxOutputTokens": max_tokens,
             },
         }
+        # JUDGE_THINKING: low | medium | high (Gemini 3+ thinkingLevel); empty = model default
+        level = os.environ.get("JUDGE_THINKING", "low").strip().lower()
+        if level and level != "default":
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": level}
         try:
             r = requests.post(f"{API}/models/{self.model}:generateContent",
                               headers={"x-goog-api-key": self._api_key}, json=body, timeout=self.timeout_s)

@@ -8,10 +8,24 @@ from .base import JudgeClient, JudgeError, fatal
 API = "https://openrouter.ai/api/v1"
 
 
+def _strict(schema):
+    """Strict json_schema mode needs additionalProperties: false and every property required."""
+    if isinstance(schema, dict):
+        s = {k: _strict(v) for k, v in schema.items()}
+        if s.get("type") == "object" and "properties" in s:
+            s["additionalProperties"] = False
+            s["required"] = list(s["properties"])
+        return s
+    if isinstance(schema, list):
+        return [_strict(x) for x in schema]
+    return schema
+
+
 class OpenRouterJudge(JudgeClient):
     provider = "openrouter"
 
     def _call(self, system: str, user: str, schema: dict, max_tokens: int) -> tuple[str, dict]:
+        schema = _strict(schema)
         body = {
             "model": self.model,
             "max_tokens": max_tokens,

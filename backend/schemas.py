@@ -4,7 +4,9 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-AnswerStatus = Literal["missing", "queued", "processing", "done", "error"]
+# queued -> processing (ASR + fluency, GPU) -> grading (LLM judge) -> done; error if ASR fails.
+# A grading failure still ends in "done", with the error recorded in grading.json.
+AnswerStatus = Literal["missing", "queued", "processing", "grading", "done", "error"]
 
 
 class CueCard(BaseModel):

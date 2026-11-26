@@ -1,6 +1,6 @@
 // Mirrors backend/schemas.py and speaking/pipeline.py
 
-export type AnswerStatus = 'missing' | 'queued' | 'processing' | 'done' | 'error'
+export type AnswerStatus = 'missing' | 'queued' | 'processing' | 'grading' | 'done' | 'error'
 
 export interface CueCard {
   prompt: string
@@ -115,9 +115,61 @@ export interface AnswerAnalysis {
   timings: Record<string, number>
 }
 
+export type CriterionKey = 'fluency_coherence' | 'lexical_resource' | 'grammar'
+
+export interface CriterionBand {
+  band: number
+  low: number
+  high: number
+  llm_bands: number[]
+  llm_median: number
+  spread: number
+  rule_band?: number
+  rule_reasons?: string[]
+  rule_applied?: boolean
+}
+
+export interface CriterionFeedback {
+  band: number
+  summary: string
+  evidence: string[]
+  tip: string
+  upgrades?: { from: string; to: string }[]
+}
+
+export interface LanguageError {
+  quote: string
+  fix: string
+  category: 'grammar' | 'vocabulary'
+  type: string
+  explanation: string
+}
+
+export interface Feedback {
+  fluency_coherence: CriterionFeedback
+  lexical_resource: CriterionFeedback
+  grammar: CriterionFeedback
+  errors: LanguageError[]
+  task: { on_topic: boolean; development: 'minimal' | 'adequate' | 'well_developed'; note: string }
+  improved_answer: string
+  bangla_summary: string
+}
+
+export interface Grading {
+  status: 'graded' | 'too_short' | 'no_speech' | 'error'
+  message?: string | null
+  bands?: Record<CriterionKey, CriterionBand> & {
+    overall: { band: number; low: number; high: number; criteria_scored: number; criteria_total: number }
+  }
+  feedback?: Feedback
+  judge?: { models: string[]; samples: number; errors: string[]; latency_s: number[]; fallbacks: number }
+  runtime_s?: number
+}
+
 export interface AnswerResponse {
   state: AnswerState
   result: AnswerAnalysis | null
+  grading: Grading | null
 }
 
 export interface Health {

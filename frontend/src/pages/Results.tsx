@@ -1,35 +1,37 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, Sparkles } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import { api } from '../api/client'
-import type { AnswerAnalysis, AnswerResponse, TestDetail } from '../api/types'
+import type { AnswerResponse, AnswerStatus, TestDetail } from '../api/types'
 import { AnswerPlayer } from '../components/AnswerPlayer'
 import { CueCard } from '../components/CueCard'
 import { FluencyStats } from '../components/FluencyStats'
+import { GradingPending, GradingView, bandTone, fmtBand, fmtRange } from '../components/Grading'
 import { Layout } from '../components/Layout'
 import { Transcript } from '../components/Transcript'
-import { Button, Card, Spinner, Stat, StatusPill, cx } from '../components/ui'
+import { Badge, Button, Card, Spinner, Stat, StatusPill, cx } from '../components/ui'
 import { usePolling } from '../hooks/usePolling'
 import { fmtDate } from '../lib/format'
 import { navigate } from '../lib/router'
 
-const pending = (d: TestDetail) => d.answers.some((a) => a.status === 'queued' || a.status === 'processing')
+const busy = (s: AnswerStatus) => s === 'queued' || s === 'processing' || s === 'grading'
+const pending = (d: TestDetail) => d.answers.some((a) => busy(a.status))
 
 export function Results({ testId, index }: { testId: string; index?: number }) {
   const { data: detail, error } = usePolling(`test:${testId}`, () => api.test(testId), pending, 2000)
-  const [results, setResults] = useState<Record<number, AnswerAnalysis>>({})
+  const [loaded, setLoaded] = useState<Record<number, AnswerResponse>>({})
 
   const answered = detail?.answers.filter((a) => a.status !== 'missing') ?? []
   const selected = index ?? answered[0]?.index ?? 0
   const doneKey = detail?.answers.filter((a) => a.status === 'done').map((a) => a.index).join(',') ?? ''
 
-  // load every finished analysis once (for the overview)
+  // load every fully finished answer once (for the overview)
   useEffect(() => {
     if (!doneKey) return
     for (const i of doneKey.split(',').map(Number)) {
-      if (results[i]) continue
-      api.answer(testId, i).then((r) => r.result && setResults((m) => ({ ...m, [i]: r.result! })))
+      if (loaded[i]?.state.status === 'done') continue
+      api.answer(testId, i).then((r) => setLoaded((m) => ({ ...m, [i]: r })))
     }
-  }, [doneKey, testId, results])
+  }, [doneKey, testId, loaded])
 
   if (error && !detail) return <Layout><div className="rounded-xl bg-rose-50 px-4 py-3 text-rose-700">{error}</div></Layout>
   if (!detail) return <Layout><div className="grid place-items-center py-24"><Spinner className="size-6" /></div></Layout>
@@ -60,7 +62,7 @@ export function Results({ testId, index }: { testId: string; index?: number }) {
         )}
       </div>
 
-      {test.mode === 'full' && <Overview results={Object.values(results)} answered={answered.length} total={test.items.length} />}
+      {test.mode === 'full' && <Overview answers={Object.values(loaded)} answered={answered.length} total={test.items.length} />}
 
       {answered.length === 0 ? (
         <Card className="p-10 text-center text-slate-500">No answers were recorded in this session.</Card>
@@ -113,8 +115,26 @@ export function Results({ testId, index }: { testId: string; index?: number }) {
   )
 }
 
-function Overview({ results, answered, total }: { results: AnswerAnalysis[]; answered: number; total: number }) {
+const half = (x: number) => Math.round(x * 2) / 2
+
+/** Test-level estimate: word-weighted mean of the graded answers' bands per criterion. */
+function testEstimate(answers: AnswerResponse[]) {
+  const graded = answers.filter((a) => a.grading?.status === 'graded' && a.grading.bands && a.result)
+  if (!graded.length) return null
+  const keys = ['fluency_coherence', 'lexical_resource', 'grammar'] as const
+  const weight = (a: AnswerResponse) => Math.max(a.result!.fluency.n_words, 1)
+  const total = graded.reduce((s, a) => s + weight(a), 0)
+  const per = Object.fromEntries(
+    keys.map((k) => [k, half(graded.reduce((s, a) => s + a.grading!.bands![k].band * weight(a), 0) / total)]),
+  ) as Record<(typeof keys)[number], number>
+  const overall = (per.fluency_coherence + per.lexical_resource + per.grammar) / 3
+  return { per, overall: half(overall), low: half(overall - 0.5), high: half(overall + 0.5), n: graded.length }
+}
+
+function Overview({ answers, answered, total }: { answers: AnswerResponse[]; answered: number; total: number }) {
+  const results = answers.filter((a) => a.result).map((a) => a.result!)
   if (!results.length) return null
+  const est = testEstimate(answers)
   const f = results.map((r) => r.fluency)
   const words = f.reduce((s, x) => s + x.n_words, 0)
   const time = f.reduce((s, x) => s + x.duration_s, 0)
@@ -126,9 +146,28 @@ function Overview({ results, answered, total }: { results: AnswerAnalysis[]; ans
       <div className="mb-4 flex items-center justify-between">
         <h2 className="font-semibold text-slate-900">Overview</h2>
         <span className="text-sm text-slate-500 tabular">
-          {results.length}/{answered} analysed · {answered}/{total} answered
+          {results.length}/{answered} done · {answered}/{total} answered
         </span>
       </div>
+      {est && (
+        <div className="mb-4 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-xl bg-gradient-to-br from-brand-50 to-white p-4 ring-1 ring-brand-100">
+          <div className="flex items-center gap-3">
+            <span className={cx('text-4xl font-bold tabular', bandTone(est.overall))}>{fmtBand(est.overall)}</span>
+            <div>
+              <p className="text-sm font-semibold text-slate-800">Estimated band {fmtRange(est.low, est.high)}</p>
+              <p className="text-xs text-slate-500">
+                from {est.n} graded answer{est.n > 1 ? 's' : ''} · 3 of 4 criteria
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-6 text-sm">
+            <span>Fluency <b className="tabular">{fmtBand(est.per.fluency_coherence)}</b></span>
+            <span>Vocabulary <b className="tabular">{fmtBand(est.per.lexical_resource)}</b></span>
+            <span>Grammar <b className="tabular">{fmtBand(est.per.grammar)}</b></span>
+          </div>
+          <Badge tone="amber">Experimental</Badge>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Stat label="Average speed" value={`${time ? Math.round((words / time) * 60) : 0} wpm`} />
         <Stat label="Words spoken" value={words} hint={`${Math.round(time)} s of answers`} />
@@ -147,10 +186,11 @@ function AnswerView({ detail, index }: { detail: TestDetail; index: number }) {
   const { data, refresh } = usePolling<AnswerResponse>(
     `answer:${testId}:${index}:${status}`,
     () => api.answer(testId, index),
-    (d) => d.state.status === 'queued' || d.state.status === 'processing',
+    (d) => busy(d.state.status),
     1500,
   )
   const r = data?.result
+  const g = data?.grading
 
   return (
     <Card className="p-6">
@@ -205,16 +245,21 @@ function AnswerView({ detail, index }: { detail: TestDetail; index: number }) {
           )}
 
           <section>
-            <h3 className="mb-2 text-sm font-semibold text-slate-500">Fluency</h3>
-            <FluencyStats f={r.fluency} />
+            <h3 className="mb-3 text-sm font-semibold text-slate-500">Band estimate &amp; feedback</h3>
+            {g ? (
+              <GradingView
+                grading={g}
+                learnerText={r.intended?.text ?? r.verbatim.text}
+                onRegrade={() => api.regrade(testId, index).then(refresh)}
+              />
+            ) : (
+              <GradingPending />
+            )}
           </section>
 
-          <section className="flex items-start gap-3 rounded-xl border border-dashed border-slate-200 p-4 text-sm text-slate-500">
-            <Sparkles className="mt-0.5 size-4 shrink-0 text-brand-500" />
-            <p>
-              Band estimates for Fluency &amp; Coherence, Lexical Resource, Grammar and Pronunciation, with corrections and
-              an improved answer, are coming in the next step.
-            </p>
+          <section>
+            <h3 className="mb-2 text-sm font-semibold text-slate-500">Fluency measurements</h3>
+            <FluencyStats f={r.fluency} />
           </section>
 
           <p className="text-xs text-slate-400">

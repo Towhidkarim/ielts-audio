@@ -76,7 +76,7 @@ def save_upload(test_id: str, index: int, data: bytes, filename: str) -> Path:
 
     d = answer_dir(test_id, index)
     d.mkdir(parents=True, exist_ok=True)
-    for old in ("result.json",):
+    for old in ("result.json", "grading.json"):
         (d / old).unlink(missing_ok=True)
     ext = (Path(filename).suffix or ".webm").lower()
     up = d / f"upload{ext}"
@@ -99,6 +99,16 @@ def load_result(test_id: str, index: int) -> dict | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
+def save_grading(test_id: str, index: int, grading: dict) -> None:
+    (answer_dir(test_id, index) / "grading.json").write_text(json.dumps(grading, indent=2, ensure_ascii=False),
+                                                            encoding="utf-8")
+
+
+def load_grading(test_id: str, index: int) -> dict | None:
+    p = answer_dir(test_id, index) / "grading.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def detail(test_id: str) -> TestDetail:
     t = load_test(test_id)
     return TestDetail(test=t, answers=[get_status(test_id, i.index) for i in t.items])
@@ -108,17 +118,17 @@ def list_tests(limit: int = 30) -> list[TestSummary]:
     out = []
     for d in sorted((p for p in TESTS_DIR.iterdir() if (p / "test.json").exists()), reverse=True)[:limit]:
         t = load_test(d.name)
-        done = sum(get_status(t.id, i.index).status == "done" for i in t.items)
+        done = sum(get_status(t.id, i.index).status in ("grading", "done") for i in t.items)
         title = "Full mock test" if t.mode == "full" else f"Practice · {t.items[0].topic}"
         out.append(TestSummary(id=t.id, mode=t.mode, created=t.created, n_items=len(t.items), n_done=done, title=title))
     return out
 
 
-def pending_answers() -> list[tuple[str, int]]:
-    """Answers left queued/processing by a previous run (re-queued on startup)."""
+def pending_answers(statuses: tuple[str, ...] = ("queued", "processing")) -> list[tuple[str, int]]:
+    """Answers a previous run left in one of `statuses` (re-queued on startup)."""
     out = []
     for st in TESTS_DIR.glob("*/answers/*/status.json"):
         s = AnswerState.model_validate_json(st.read_text(encoding="utf-8"))
-        if s.status in ("queued", "processing") and (st.parent / "audio.wav").exists():
+        if s.status in statuses and (st.parent / "audio.wav").exists():
             out.append((st.parent.parent.parent.name, s.index))
     return sorted(out)

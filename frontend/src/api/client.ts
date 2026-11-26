@@ -28,6 +28,8 @@ export const api = {
   createFull: () => request<TestDetail>('/tests', json({ mode: 'full' })),
   createSingle: (questionId: string) => request<TestDetail>('/tests', json({ mode: 'single', question_id: questionId })),
   answer: (id: string, index: number) => request<AnswerResponse>(`/tests/${id}/answers/${index}`),
+  regrade: (id: string, index: number) =>
+    request<AnswerState>(`/tests/${id}/answers/${index}/regrade`, { method: 'POST' }),
   reanalyze: (id: string, index: number) =>
     request<AnswerState>(`/tests/${id}/answers/${index}/reanalyze`, { method: 'POST' }),
 

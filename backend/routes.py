@@ -26,7 +26,7 @@ def _test_or_404(test_id: str):
 @router.get("/health")
 def health() -> dict:
     return {"ok": True, "worker": worker.state, "queue": worker.queue_size,
-            "current": worker.current, "error": worker.load_error}
+            "current": worker.current, "grading": worker.grading_now, "error": worker.load_error}
 
 
 @router.get("/questions", response_model=list[BankQuestion])
@@ -88,7 +88,20 @@ async def upload_answer(test_id: str, index: int, audio: UploadFile = File(...))
 def get_answer(test_id: str, index: int):
     _test_or_404(test_id)
     st = store.get_status(test_id, index)
-    return {"state": st, "result": store.load_result(test_id, index) if st.status == "done" else None}
+    ready = st.status in ("grading", "done")
+    return {"state": st,
+            "result": store.load_result(test_id, index) if ready else None,
+            "grading": store.load_grading(test_id, index) if st.status == "done" else None}
+
+
+@router.post("/tests/{test_id}/answers/{index}/regrade")
+def regrade(test_id: str, index: int):
+    _test_or_404(test_id)
+    if store.load_result(test_id, index) is None:
+        raise HTTPException(404, "this answer has not been analysed yet")
+    (store.answer_dir(test_id, index) / "grading.json").unlink(missing_ok=True)
+    worker.submit_grading(test_id, index)
+    return store.get_status(test_id, index)
 
 
 @router.post("/tests/{test_id}/answers/{index}/reanalyze")

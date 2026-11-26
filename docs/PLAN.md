@@ -96,6 +96,7 @@ data/tests/<id>/answers/<n>/   # upload.webm, audio.wav, status.json, result.jso
 
 ### 2.2 Phonemes and pronunciation
 
+- **First task of Phase 3 (noted 2026-11-26):** test CrisperWhisper's built-in forced aligner (`timing_method="forced_aligner"`, package extra `nyra-forced-aligner`, English only). It returns phones per word with timings and a per-word timing confidence. If those phones and confidences are usable for sound-level scoring on our recordings, it may replace or shrink the wav2vec2 step below; if not, wav2vec2 stays the plan. Check that it runs on Windows / the GTX 1650 (the package's PyTorch path had float16/memory problems, see 2.1).
 - Phoneme model: `facebook/wav2vec2-lv-60-espeak-cv-ft` (English-trained; the multilingual xlsr-53 variant is the fallback). It outputs speech sounds written in IPA (e.g. /θ/ in "think"), not words. Nothing else in the pipeline sees pronunciation at the sound level.
 - Canonical phones come from **espeak-ng** via `phonemizer`, with CMUdict as a cross-check.
 - **GOP (goodness of pronunciation)**: CTC forced alignment of the canonical phones (`torchaudio.functional.forced_align`) gives each phone a posterior-based score. This beats "free decode then diff" because it measures how well the audio fits each expected phone.

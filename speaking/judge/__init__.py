@@ -21,7 +21,32 @@ PROVIDERS = {
 }
 
 
-def get_judge(provider: str | None = None, model: str | None = None) -> JudgeClient:
+FALLBACK_DEFAULTS = {"gemini": "gemini-3.8-flash"}
+
+
+class FallbackJudge(JudgeClient):
+    """Try the primary model; on a non-fatal failure (overload, timeout, bad JSON) use the fallback."""
+
+    def __init__(self, primary: JudgeClient, fallback: JudgeClient):
+        self.primary, self.fallback = primary, fallback
+        self.provider, self.model = primary.provider, primary.model
+
+    def _call(self, system, user, schema, max_tokens):  # pragma: no cover - not used
+        raise NotImplementedError
+
+    def complete_json(self, system: str, user: str, schema: dict, max_tokens: int = 4000) -> JudgeResponse:
+        try:
+            return self.primary.complete_json(system, user, schema, max_tokens)
+        except JudgeError as e:
+            if getattr(e, "fatal", False):
+                raise
+            r = self.fallback.complete_json(system, user, schema, max_tokens)
+            r.usage = {**r.usage, "fallback_from": self.primary.model, "primary_error": str(e)[:200]}
+            return r
+
+
+def get_judge(provider: str | None = None, model: str | None = None, with_fallback: bool = True) -> JudgeClient:
+    """JUDGE_FALLBACK_MODEL (default per provider; "none" disables) is used when the primary fails."""
     load_dotenv()
     provider = (provider or os.environ.get("JUDGE_PROVIDER") or "gemini").lower()
     if provider not in PROVIDERS:
@@ -30,7 +55,12 @@ def get_judge(provider: str | None = None, model: str | None = None) -> JudgeCli
     key = os.environ.get(key_var)
     if not key:
         raise JudgeError(f"{key_var} is not set (add it to .env)")
-    return cls(model or os.environ.get("JUDGE_MODEL") or default_model, key)
+    timeout = float(os.environ.get("JUDGE_TIMEOUT_S", "150"))
+    primary = cls(model or os.environ.get("JUDGE_MODEL") or default_model, key, timeout_s=timeout, max_retries=1)
+    fb_model = os.environ.get("JUDGE_FALLBACK_MODEL", FALLBACK_DEFAULTS.get(provider, ""))
+    if with_fallback and fb_model and fb_model.lower() != "none" and fb_model != primary.model:
+        return FallbackJudge(primary, cls(fb_model, key, timeout_s=timeout, max_retries=1))
+    return primary
 
 
-__all__ = ["get_judge", "JudgeClient", "JudgeError", "JudgeResponse", "PROVIDERS"]
+__all__ = ["get_judge", "FallbackJudge", "JudgeClient", "JudgeError", "JudgeResponse", "PROVIDERS"]

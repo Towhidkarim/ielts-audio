@@ -55,7 +55,13 @@ export function Spinner({ className }: { className?: string }) {
 export function StatusPill({ status }: { status: AnswerStatus }) {
   switch (status) {
     case 'done':
-      return <Badge tone="emerald">Analysed</Badge>
+      return <Badge tone="emerald">Done</Badge>
+    case 'grading':
+      return (
+        <Badge tone="amber">
+          <Spinner className="size-3" /> Grading
+        </Badge>
+      )
     case 'processing':
       return (
         <Badge tone="brand">

@@ -35,7 +35,8 @@ def create_app() -> FastAPI:
             f = (FRONTEND_DIST / path).resolve()
             if path and f.is_file() and FRONTEND_DIST.resolve() in f.parents:
                 return FileResponse(f)
-            return FileResponse(FRONTEND_DIST / "index.html")
+            # index.html must not be cached: it points at the current hashed asset files
+            return FileResponse(FRONTEND_DIST / "index.html", headers={"Cache-Control": "no-cache"})
     else:
         @app.get("/", include_in_schema=False)
         def no_ui():
