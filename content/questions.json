@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "notes": "Original IELTS-style questions written for this MVP (not copied from official papers). Every item with an 'id' gets a pre-rendered examiner audio file content/audio/<id>.wav.",
+  "examiner_lines": [
+    {"id": "ex_intro", "text": "Good morning. My name is Emma, and I'll be your examiner today. In this test, I'm going to ask you some questions about yourself, then you'll speak about a topic for one to two minutes, and after that we'll have a discussion. Let's begin."},
+    {"id": "ex_part1_intro", "text": "In the first part of the test, I'd like to ask you some questions about yourself."},
+    {"id": "ex_part1_next_topic", "text": "Now let's move on to a different topic."},
+    {"id": "ex_part2_intro", "text": "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic."},
+    {"id": "ex_part2_start", "text": "All right. Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up. Can you start speaking now, please?"},
+    {"id": "ex_part2_stop", "text": "Thank you."},
+    {"id": "ex_part3_intro", "text": "We've been talking about a topic, and I'd like to discuss with you some more general questions related to this."},
+    {"id": "ex_repeat", "text": "Of course. I'll repeat the question."},
+    {"id": "ex_end", "text": "Thank you. That is the end of the speaking test."}
+  ],
+  "part1_opening_topics": [
+    {
+      "id": "p1_work_study",
+      "topic": "Work or studies",
+      "questions": [
+        {"id": "p1_ws_1", "text": "Do you work, or are you a student?"},
+        {"id": "p1_ws_2", "text": "Why did you choose that job, or that subject?"},
+        {"id": "p1_ws_3", "text": "What do you enjoy most about it?"},
+        {"id": "p1_ws_4", "text": "Is there anything you would like to change about your work or studies?"}
+      ]
+    },
+    {
+      "id": "p1_hometown",
+      "topic": "Hometown",
+      "questions": [
+        {"id": "p1_ht_1", "text": "Where is your hometown?"},
+        {"id": "p1_ht_2", "text": "What do you like most about living there?"},
+        {"id": "p1_ht_3", "text": "How has your hometown changed in recent years?"},
+        {"id": "p1_ht_4", "text": "Would you recommend your hometown to visitors? Why?"}
+      ]
+    }
+  ],
+  "part1_topics": [
+    {
+      "id": "p1_breakfast",
+      "topic": "Breakfast",
+      "questions": [
+        {"id": "p1_bf_1", "text": "What do you usually eat for breakfast?"},
+        {"id": "p1_bf_2", "text": "Is breakfast an important meal in your country?"},
+        {"id": "p1_bf_3", "text": "Do you prefer to eat breakfast at home or outside?"},
+        {"id": "p1_bf_4", "text": "Has your breakfast changed since you were a child?"}
+      ]
+    },
+    {
+      "id": "p1_rain",
+      "topic": "Rainy days",
+      "questions": [
+        {"id": "p1_rn_1", "text": "Does it rain a lot where you live?"},
+        {"id": "p1_rn_2", "text": "What do you like to do on rainy days?"},
+        {"id": "p1_rn_3", "text": "Do you think rain affects people's mood?"},
+        {"id": "p1_rn_4", "text": "Did you enjoy rainy days when you were younger?"}
+      ]
+    },
+    {
+      "id": "p1_phone",
+      "topic": "Mobile phones",
+      "questions": [
+        {"id": "p1_ph_1", "text": "How often do you use your mobile phone?"},
+        {"id": "p1_ph_2", "text": "What do you mostly use it for?"},
+        {"id": "p1_ph_3", "text": "Could you live without a phone for a week?"},
+        {"id": "p1_ph_4", "text": "Do you think people spend too much time on their phones?"}
+      ]
+    },
+    {
+      "id": "p1_reading",
+      "topic": "Reading",
+      "questions": [
+        {"id": "p1_rd_1", "text": "Do you like reading?"},
+        {"id": "p1_rd_2", "text": "What kind of things do you usually read?"},
+        {"id": "p1_rd_3", "text": "Do you prefer printed books or reading on a screen?"},
+        {"id": "p1_rd_4", "text": "Who taught you to read?"}
+      ]
+    },
+    {
+      "id": "p1_transport",
+      "topic": "Public transport",
+      "questions": [
+        {"id": "p1_tr_1", "text": "How do you usually travel around your city?"},
+        {"id": "p1_tr_2", "text": "What do you think of public transport where you live?"},
+        {"id": "p1_tr_3", "text": "Do you prefer travelling by bus or by train? Why?"},
+        {"id": "p1_tr_4", "text": "How could public transport in your area be improved?"}
+      ]
+    },
+    {
+      "id": "p1_friends",
+      "topic": "Friends",
+      "questions": [
+        {"id": "p1_fr_1", "text": "Do you have a lot of friends, or a few close ones?"},
+        {"id": "p1_fr_2", "text": "What do you usually do together?"},
+        {"id": "p1_fr_3", "text": "Is it easy to make new friends as an adult?"},
+        {"id": "p1_fr_4", "text": "Do you keep in touch with your childhood friends?"}
+      ]
+    },
+    {
+      "id": "p1_festivals",
+      "topic": "Festivals",
+      "questions": [
+        {"id": "p1_fe_1", "text": "What is the most important festival in your country?"},
+        {"id": "p1_fe_2", "text": "How do you usually celebrate it?"},
+        {"id": "p1_fe_3", "text": "Have festivals changed since you were a child?"},
+        {"id": "p1_fe_4", "text": "Do you prefer celebrating with family or with friends?"}
+      ]
+    },
+    {
+      "id": "p1_music",
+      "topic": "Music",
+      "questions": [
+        {"id": "p1_mu_1", "text": "What kind of music do you like?"},
+        {"id": "p1_mu_2", "text": "When do you usually listen to music?"},
+        {"id": "p1_mu_3", "text": "Have you ever learned to play a musical instrument?"},
+        {"id": "p1_mu_4", "text": "Is traditional music still popular in your country?"}
+      ]
+    }
+  ],
+  "part2_cards": [
+    {
+      "id": "p2_helpful_person",
+      "topic": "A helpful person",
+      "cue_card": {
+        "prompt": "Describe a person who has helped you a lot.",
+        "bullets": ["who this person is", "how you know them", "how they helped you"],
+        "final": "and explain why their help was important to you."
+      },
+      "audio_text": "Describe a person who has helped you a lot. You should say who this person is, how you know them, how they helped you, and explain why their help was important to you.",
+      "rounding_off": {"id": "p2_helpful_person_ro", "text": "Do you still keep in touch with this person?"},
+      "part3": [
+        {"id": "p3_hp_1", "text": "Why do some people find it difficult to ask for help?"},
+        {"id": "p3_hp_2", "text": "Do you think people help their neighbours less than they did in the past?"},
+        {"id": "p3_hp_3", "text": "Should schools teach children to volunteer in their community?"},
+        {"id": "p3_hp_4", "text": "Who should be responsible for helping elderly people, families or the government?"}
+      ]
+    },
+    {
+      "id": "p2_memorable_trip",
+      "topic": "A memorable trip",
+      "cue_card": {
+        "prompt": "Describe a trip you remember well.",
+        "bullets": ["where you went", "who you went with", "what you did there"],
+        "final": "and explain why you remember this trip so well."
+      },
+      "audio_text": "Describe a trip you remember well. You should say where you went, who you went with, what you did there, and explain why you remember this trip so well.",
+      "rounding_off": {"id": "p2_memorable_trip_ro", "text": "Would you like to go there again?"},
+      "part3": [
+        {"id": "p3_mt_1", "text": "Why do people enjoy travelling to new places?"},
+        {"id": "p3_mt_2", "text": "What are the advantages and disadvantages of tourism for a local area?"},
+        {"id": "p3_mt_3", "text": "How has the way people plan their holidays changed in recent years?"},
+        {"id": "p3_mt_4", "text": "Is it better to travel alone or in a group?"}
+      ]
+    },
+    {
+      "id": "p2_new_skill",
+      "topic": "A skill you learned",
+      "cue_card": {
+        "prompt": "Describe a skill you learned that you are proud of.",
+        "bullets": ["what the skill is", "when and how you learned it", "how difficult it was to learn"],
+        "final": "and explain why you are proud of learning it."
+      },
+      "audio_text": "Describe a skill you learned that you are proud of. You should say what the skill is, when and how you learned it, how difficult it was to learn, and explain why you are proud of learning it.",
+      "rounding_off": {"id": "p2_new_skill_ro", "text": "Do you use this skill often?"},
+      "part3": [
+        {"id": "p3_ns_1", "text": "Which skills are most important for young people to learn today?"},
+        {"id": "p3_ns_2", "text": "Is it better to learn a skill from a teacher or by yourself, using the internet?"},
+        {"id": "p3_ns_3", "text": "Why do some adults stop learning new things?"},
+        {"id": "p3_ns_4", "text": "How might technology change the skills people need in the future?"}
+      ]
+    },
+    {
+      "id": "p2_favourite_place",
+      "topic": "A place you like to relax",
+      "cue_card": {
+        "prompt": "Describe a place where you like to relax.",
+        "bullets": ["where it is", "how often you go there", "what you do there"],
+        "final": "and explain why this place helps you relax."
+      },
+      "audio_text": "Describe a place where you like to relax. You should say where it is, how often you go there, what you do there, and explain why this place helps you relax.",
+      "rounding_off": {"id": "p2_favourite_place_ro", "text": "Do you usually go there alone?"},
+      "part3": [
+        {"id": "p3_fp_1", "text": "Why do people in cities often feel stressed?"},
+        {"id": "p3_fp_2", "text": "Should cities have more parks and green spaces?"},
+        {"id": "p3_fp_3", "text": "How do people of different ages relax in different ways?"},
+        {"id": "p3_fp_4", "text": "Do you think people today have less free time than in the past?"}
+      ]
+    },
+    {
+      "id": "p2_useful_object",
+      "topic": "A useful object",
+      "cue_card": {
+        "prompt": "Describe an object that you find very useful.",
+        "bullets": ["what it is", "when you got it", "how you use it"],
+        "final": "and explain why it is so useful to you."
+      },
+      "audio_text": "Describe an object that you find very useful. You should say what it is, when you got it, how you use it, and explain why it is so useful to you.",
+      "rounding_off": {"id": "p2_useful_object_ro", "text": "Would you buy the same thing again?"},
+      "part3": [
+        {"id": "p3_uo_1", "text": "Why do people buy things that they do not really need?"},
+        {"id": "p3_uo_2", "text": "Are products made today less durable than those made in the past?"},
+        {"id": "p3_uo_3", "text": "How does advertising influence what people buy?"},
+        {"id": "p3_uo_4", "text": "Should old electronic devices be repaired instead of replaced?"}
+      ]
+    },
+    {
+      "id": "p2_celebration",
+      "topic": "A family celebration",
+      "cue_card": {
+        "prompt": "Describe a family celebration you enjoyed.",
+        "bullets": ["what the celebration was", "when and where it took place", "what people did"],
+        "final": "and explain why you enjoyed it."
+      },
+      "audio_text": "Describe a family celebration you enjoyed. You should say what the celebration was, when and where it took place, what people did, and explain why you enjoyed it.",
+      "rounding_off": {"id": "p2_celebration_ro", "text": "Do you have many celebrations like this in your family?"},
+      "part3": [
+        {"id": "p3_ce_1", "text": "Why are family celebrations important in many cultures?"},
+        {"id": "p3_ce_2", "text": "Do you think celebrations have become too expensive?"},
+        {"id": "p3_ce_3", "text": "How have weddings changed in your country over the years?"},
+        {"id": "p3_ce_4", "text": "Is it important to keep traditional customs alive?"}
+      ]
+    }
+  ],
+  "test_template": {
+    "part1": {"opening_topics": 1, "other_topics": 2, "questions_per_topic": [4, 3, 3], "answer_cap_s": 30},
+    "part2": {"cards": 1, "prep_s": 60, "max_speak_s": 120, "min_speak_s": 0},
+    "part3": {"questions": 4, "answer_cap_s": 60}
+  }
+}

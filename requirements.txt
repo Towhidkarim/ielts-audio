@@ -1,0 +1,33 @@
+# Top-level dependencies for the local MVP (Python 3.11, Windows, GTX 1650).
+# Full pinned set: `pip freeze` from the working environment.
+#
+# Install torch (CUDA 12.6 build) FIRST, from the PyTorch index or the local wheel:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+#   (or: pip install Z:\ielts-audio\models\wheels\torch-2.14.1+cu126-cp311-cp311-win_amd64.whl)
+
+# API
+fastapi
+uvicorn
+python-multipart
+pydantic
+
+# speech pipeline
+faster-whisper            # audio decoding, Silero VAD, features (+ Whisper baseline)
+ctranslate2               # CrisperWhisper runtime
+crisperwhisper[transformers]   # model conversion helper only
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
+tokenizers
+numpy
+soundfile
+soxr
+
+# judge
+requests
+python-dotenv
+
+# TTS (pre-rendering examiner audio only; not needed at runtime)
+kokoro==0.9.4
+
+# dev
+pytest

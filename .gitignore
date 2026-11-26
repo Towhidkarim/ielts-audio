@@ -1,0 +1,18 @@
+# Orca worktree of this repo (separate checkout, not project files)
+damselfish/
+
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# models and generated data
+models/
+data/sessions/
+data/tests/
+data/test_clips/
+eval/data/

@@ -1,0 +1,597 @@
+{
+  "ex_intro": {
+    "text": "Good morning. My name is Emma, and I'll be your examiner today. In this test, I'm going to ask you some questions about yourself, then you'll speak about a topic for one to two minutes, and after that we'll have a discussion. Let's begin.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 14.82,
+    "sig": "632dfc260081"
+  },
+  "p1_bf_1": {
+    "text": "What do you usually eat for breakfast?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.9,
+    "sig": "ebff3c480d84"
+  },
+  "p2_helpful_person": {
+    "text": "Describe a person who has helped you a lot. You should say who this person is, how you know them, how they helped you, and explain why their help was important to you.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 10.12,
+    "sig": "d24705811aa9"
+  },
+  "ex_part1_intro": {
+    "text": "In the first part of the test, I'd like to ask you some questions about yourself.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 5.17,
+    "sig": "45f3c03a46d0"
+  },
+  "ex_part1_next_topic": {
+    "text": "Now let's move on to a different topic.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.2,
+    "sig": "b2528c7dc539"
+  },
+  "ex_part2_intro": {
+    "text": "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 13.05,
+    "sig": "444fb6b3481e"
+  },
+  "ex_part2_start": {
+    "text": "All right. Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up. Can you start speaking now, please?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 9.62,
+    "sig": "36885d09ee0b"
+  },
+  "ex_part2_stop": {
+    "text": "Thank you.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 1.93,
+    "sig": "1c31f37a01f5"
+  },
+  "ex_part3_intro": {
+    "text": "We've been talking about a topic, and I'd like to discuss with you some more general questions related to this.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 7.1,
+    "sig": "4bdfb2cfbc04"
+  },
+  "ex_repeat": {
+    "text": "Of course. I'll repeat the question.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.98,
+    "sig": "63c0ea091663"
+  },
+  "ex_end": {
+    "text": "Thank you. That is the end of the speaking test.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.7,
+    "sig": "6345b2ffda29"
+  },
+  "p1_ws_1": {
+    "text": "Do you work, or are you a student?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.73,
+    "sig": "e1fdd8e55485"
+  },
+  "p1_ws_2": {
+    "text": "Why did you choose that job, or that subject?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.58,
+    "sig": "d6171264a6c1"
+  },
+  "p1_ws_3": {
+    "text": "What do you enjoy most about it?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.65,
+    "sig": "2020e4c9f22a"
+  },
+  "p1_ws_4": {
+    "text": "Is there anything you would like to change about your work or studies?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.5,
+    "sig": "fe498dd01b5b"
+  },
+  "p1_ht_1": {
+    "text": "Where is your hometown?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.33,
+    "sig": "a6d5b28adce6"
+  },
+  "p1_ht_2": {
+    "text": "What do you like most about living there?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.0,
+    "sig": "97c597c703ae"
+  },
+  "p1_ht_3": {
+    "text": "How has your hometown changed in recent years?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.55,
+    "sig": "26bbfffbbfa4"
+  },
+  "p1_ht_4": {
+    "text": "Would you recommend your hometown to visitors? Why?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.92,
+    "sig": "9225f9777226"
+  },
+  "p1_bf_2": {
+    "text": "Is breakfast an important meal in your country?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.55,
+    "sig": "43938e9a2e02"
+  },
+  "p1_bf_3": {
+    "text": "Do you prefer to eat breakfast at home or outside?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.65,
+    "sig": "233426575d2f"
+  },
+  "p1_bf_4": {
+    "text": "Has your breakfast changed since you were a child?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.42,
+    "sig": "1528fcffae64"
+  },
+  "p1_rn_1": {
+    "text": "Does it rain a lot where you live?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.67,
+    "sig": "e8de342b5147"
+  },
+  "p1_rn_2": {
+    "text": "What do you like to do on rainy days?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.85,
+    "sig": "c397369c19a1"
+  },
+  "p1_rn_3": {
+    "text": "Do you think rain affects people's mood?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.08,
+    "sig": "a32a946c6e74"
+  },
+  "p1_rn_4": {
+    "text": "Did you enjoy rainy days when you were younger?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.45,
+    "sig": "56675b7a0490"
+  },
+  "p1_ph_1": {
+    "text": "How often do you use your mobile phone?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.02,
+    "sig": "ededdb054bb5"
+  },
+  "p1_ph_2": {
+    "text": "What do you mostly use it for?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.58,
+    "sig": "cd529b30a9c9"
+  },
+  "p1_ph_3": {
+    "text": "Could you live without a phone for a week?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.98,
+    "sig": "896b24c483e4"
+  },
+  "p1_ph_4": {
+    "text": "Do you think people spend too much time on their phones?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.7,
+    "sig": "d07117b6315d"
+  },
+  "p1_rd_1": {
+    "text": "Do you like reading?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.15,
+    "sig": "30786b369fd7"
+  },
+  "p1_rd_2": {
+    "text": "What kind of things do you usually read?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.02,
+    "sig": "0145f65d746e"
+  },
+  "p1_rd_3": {
+    "text": "Do you prefer printed books or reading on a screen?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.73,
+    "sig": "e9d99a2e518b"
+  },
+  "p1_rd_4": {
+    "text": "Who taught you to read?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.27,
+    "sig": "2a83017075aa"
+  },
+  "p1_tr_1": {
+    "text": "How do you usually travel around your city?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.25,
+    "sig": "d5e826fa623f"
+  },
+  "p1_tr_2": {
+    "text": "What do you think of public transport where you live?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.5,
+    "sig": "ec3b6030e57c"
+  },
+  "p1_tr_3": {
+    "text": "Do you prefer travelling by bus or by train? Why?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.03,
+    "sig": "89027213d65d"
+  },
+  "p1_tr_4": {
+    "text": "How could public transport in your area be improved?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.88,
+    "sig": "9613b85f2be6"
+  },
+  "p1_fr_1": {
+    "text": "Do you have a lot of friends, or a few close ones?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.67,
+    "sig": "a410c75e17c6"
+  },
+  "p1_fr_2": {
+    "text": "What do you usually do together?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.67,
+    "sig": "b8eaefd356df"
+  },
+  "p1_fr_3": {
+    "text": "Is it easy to make new friends as an adult?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.42,
+    "sig": "b580915c8c2e"
+  },
+  "p1_fr_4": {
+    "text": "Do you keep in touch with your childhood friends?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.3,
+    "sig": "6c3fc0cc9504"
+  },
+  "p1_fe_1": {
+    "text": "What is the most important festival in your country?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.75,
+    "sig": "c1db1eae7453"
+  },
+  "p1_fe_2": {
+    "text": "How do you usually celebrate it?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.67,
+    "sig": "551fc5f1edc8"
+  },
+  "p1_fe_3": {
+    "text": "Have festivals changed since you were a child?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.4,
+    "sig": "0850c21b5ae3"
+  },
+  "p1_fe_4": {
+    "text": "Do you prefer celebrating with family or with friends?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.05,
+    "sig": "159b57b7dbc3"
+  },
+  "p1_mu_1": {
+    "text": "What kind of music do you like?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.62,
+    "sig": "da7e00d4e4e0"
+  },
+  "p1_mu_2": {
+    "text": "When do you usually listen to music?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.9,
+    "sig": "883502e86958"
+  },
+  "p1_mu_3": {
+    "text": "Have you ever learned to play a musical instrument?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.65,
+    "sig": "80dde3c6aef9"
+  },
+  "p1_mu_4": {
+    "text": "Is traditional music still popular in your country?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.85,
+    "sig": "7e652fb4222d"
+  },
+  "p2_helpful_person_ro": {
+    "text": "Do you still keep in touch with this person?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.12,
+    "sig": "de0dfe389022"
+  },
+  "p3_hp_1": {
+    "text": "Why do some people find it difficult to ask for help?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.9,
+    "sig": "8fee351cf7b6"
+  },
+  "p3_hp_2": {
+    "text": "Do you think people help their neighbours less than they did in the past?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.65,
+    "sig": "51ec9ae463b7"
+  },
+  "p3_hp_3": {
+    "text": "Should schools teach children to volunteer in their community?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.2,
+    "sig": "3c1efaf3d946"
+  },
+  "p3_hp_4": {
+    "text": "Who should be responsible for helping elderly people, families or the government?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 5.62,
+    "sig": "60e0b124af4f"
+  },
+  "p2_memorable_trip": {
+    "text": "Describe a trip you remember well. You should say where you went, who you went with, what you did there, and explain why you remember this trip so well.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 9.25,
+    "sig": "3d9728c55873"
+  },
+  "p2_memorable_trip_ro": {
+    "text": "Would you like to go there again?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.62,
+    "sig": "17ba499501df"
+  },
+  "p3_mt_1": {
+    "text": "Why do people enjoy travelling to new places?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.7,
+    "sig": "30fed43bb1f7"
+  },
+  "p3_mt_2": {
+    "text": "What are the advantages and disadvantages of tourism for a local area?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 5.42,
+    "sig": "e0461a7ab924"
+  },
+  "p3_mt_3": {
+    "text": "How has the way people plan their holidays changed in recent years?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.7,
+    "sig": "d0859e2e0907"
+  },
+  "p3_mt_4": {
+    "text": "Is it better to travel alone or in a group?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.38,
+    "sig": "353691dc341b"
+  },
+  "p2_new_skill": {
+    "text": "Describe a skill you learned that you are proud of. You should say what the skill is, when and how you learned it, how difficult it was to learn, and explain why you are proud of learning it.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 11.5,
+    "sig": "46519aedce86"
+  },
+  "p2_new_skill_ro": {
+    "text": "Do you use this skill often?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.6,
+    "sig": "0d4d03174c21"
+  },
+  "p3_ns_1": {
+    "text": "Which skills are most important for young people to learn today?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.28,
+    "sig": "e7571d8e6319"
+  },
+  "p3_ns_2": {
+    "text": "Is it better to learn a skill from a teacher or by yourself, using the internet?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 5.42,
+    "sig": "93760a795956"
+  },
+  "p3_ns_3": {
+    "text": "Why do some adults stop learning new things?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.33,
+    "sig": "12749268ab94"
+  },
+  "p3_ns_4": {
+    "text": "How might technology change the skills people need in the future?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.58,
+    "sig": "7f59cb4405e3"
+  },
+  "p2_favourite_place": {
+    "text": "Describe a place where you like to relax. You should say where it is, how often you go there, what you do there, and explain why this place helps you relax.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 9.68,
+    "sig": "6ea1a1fc97cc"
+  },
+  "p2_favourite_place_ro": {
+    "text": "Do you usually go there alone?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.7,
+    "sig": "b37de064dae2"
+  },
+  "p3_fp_1": {
+    "text": "Why do people in cities often feel stressed?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.52,
+    "sig": "5958b22c629f"
+  },
+  "p3_fp_2": {
+    "text": "Should cities have more parks and green spaces?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.6,
+    "sig": "e5de28d5a915"
+  },
+  "p3_fp_3": {
+    "text": "How do people of different ages relax in different ways?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.42,
+    "sig": "78560d4f6bde"
+  },
+  "p3_fp_4": {
+    "text": "Do you think people today have less free time than in the past?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.38,
+    "sig": "f7d7514d89cb"
+  },
+  "p2_useful_object": {
+    "text": "Describe an object that you find very useful. You should say what it is, when you got it, how you use it, and explain why it is so useful to you.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 9.5,
+    "sig": "8ec81e0325c7"
+  },
+  "p2_useful_object_ro": {
+    "text": "Would you buy the same thing again?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 2.75,
+    "sig": "ebd16ec2735a"
+  },
+  "p3_uo_1": {
+    "text": "Why do people buy things that they do not really need?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.88,
+    "sig": "9ad93f4a7d64"
+  },
+  "p3_uo_2": {
+    "text": "Are products made today less durable than those made in the past?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.58,
+    "sig": "8b0862165433"
+  },
+  "p3_uo_3": {
+    "text": "How does advertising influence what people buy?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.77,
+    "sig": "1deb6b350e66"
+  },
+  "p3_uo_4": {
+    "text": "Should old electronic devices be repaired instead of replaced?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.8,
+    "sig": "871cd2e214e6"
+  },
+  "p2_celebration": {
+    "text": "Describe a family celebration you enjoyed. You should say what the celebration was, when and where it took place, what people did, and explain why you enjoyed it.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 10.78,
+    "sig": "08a33876161a"
+  },
+  "p2_celebration_ro": {
+    "text": "Do you have many celebrations like this in your family?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.9,
+    "sig": "2e8de49ab3a7"
+  },
+  "p3_ce_1": {
+    "text": "Why are family celebrations important in many cultures?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 4.47,
+    "sig": "d9d8e637a20e"
+  },
+  "p3_ce_2": {
+    "text": "Do you think celebrations have become too expensive?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.9,
+    "sig": "0748018b38dd"
+  },
+  "p3_ce_3": {
+    "text": "How have weddings changed in your country over the years?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.9,
+    "sig": "5e3278cae0a4"
+  },
+  "p3_ce_4": {
+    "text": "Is it important to keep traditional customs alive?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration_s": 3.98,
+    "sig": "e5d30135e47e"
+  }
+}
