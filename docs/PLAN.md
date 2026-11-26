@@ -1,10 +1,21 @@
 # IELTS Speaking Assessment: Offline MVP Plan
 
-Status: draft v2 (2026-11-26). Builds on `IELTS_SPEAKING_MVP.md` (reference, not spec). Where this plan disagrees with it, the reason is given.
+Status: draft v3 (2026-11-26). Builds on `IELTS_SPEAKING_MVP.md` (reference, not spec). Where this plan disagrees with it, the reason is given.
 
 Machine: Windows 10, Python 3.11, 16 GB RAM, GTX 1650 (4 GB VRAM, Turing). ffmpeg is not installed yet.
 
-### Changes since v1
+### Changes in v3 (2026-11-26)
+
+- **Speech-to-text default is now ElevenLabs Scribe v2 via OpenRouter** (cloud). CrisperWhisper stays as
+  the local option (`ASR_BACKEND=crisper`). Details and the comparison: [ASR.md](ASR.md).
+- **Judge is Claude Haiku 5.5 via OpenRouter** (team decision), with Sonnet 5.5 as fallback. Gemini 4
+  Hydrogen was the first judge and is still selectable.
+- Grading is built (Phase 4 in progress): one full-feedback request plus two band-only checks, thinking
+  off, prompt caching, Bangla on demand; ~6-9 s and ~$0.001 per answer. Calibration against stronger
+  models led to prompt changes. Details: [GRADING.md](GRADING.md).
+- The transcript (and with Scribe, the audio) now leaves the machine; this replaces "audio stays local".
+
+### Changes in v2
 
 - Speech-to-text default is now **CrisperWhisper 2.0 turbo** (verbatim, keeps fillers, tighter timestamps), with Whisper large-v3-turbo as the baseline.
 - The separate character-level "what was heard" model is dropped. The phoneme model covers that job, so the stack is two local models.
@@ -84,7 +95,8 @@ data/tests/<id>/answers/<n>/   # upload.webm, audio.wav, status.json, result.jso
 
 ### 2.1 Speech-to-text: words, fillers and timestamps
 
-- **Default: CrisperWhisper 2.0 turbo** (~809M parameters, ~1.6 GB download, ~1.5-2.5 GB VRAM). It is trained to keep fillers ("um", "uh"), repetitions and false starts, not to correct grammar, and to give tighter word timestamps (its makers claim ~30-40 ms error; unverified).
+- **Update (v3): the default is now Scribe v2 via OpenRouter; see [ASR.md](ASR.md). CrisperWhisper below is the local option.**
+- **Local option: CrisperWhisper 2.0 turbo** (~809M parameters, ~1.6 GB download, ~1.5-2.5 GB VRAM). It is trained to keep fillers ("um", "uh"), repetitions and false starts, not to correct grammar, and to give tighter word timestamps (its makers claim ~30-40 ms error; unverified).
 - **Baseline: Whisper large-v3-turbo** in faster-whisper, int8 (~1.5-2 GB VRAM). Settings: `word_timestamps=True`, `vad_filter=True`, `condition_on_previous_text=False`, `beam_size=5`, and an `initial_prompt` full of fillers.
 - **First checks (Phase 1):**
   1. Whether it converts to faster-whisper (CTranslate2) format. If not, run it through Hugging Face transformers. That is slower but acceptable because analysis runs in the background (2.7).
@@ -121,6 +133,9 @@ These come from the VAD segments plus word timestamps: speech rate, articulation
 
 ### 2.5 LLM judge
 
+**As built (v3): see [GRADING.md](GRADING.md).** Haiku 5.5 via OpenRouter; 1 full-feedback request + 2 band-only checks per answer (median of 3); per-answer grading only, part-level grading not built yet. The original design follows.
+
+
 - Interface `Judge.grade(payload) -> JudgeResult` (pydantic, strict schema), with two adapters:
   - **OpenRouter** (company key), covering:
     - **Claude Haiku 5.5** (`claude-haiku-5-5`, $0.10 / $0.50 per MTok), the primary candidate.
@@ -137,6 +152,9 @@ These come from the VAD segments plus word timestamps: speech rate, articulation
 - **Audio path (kept open, off for the MVP)**: the payload type allows an optional audio attachment, so an audio-capable judge (e.g. Gemini with audio input) can be added as an evaluation arm later without changing callers. For the MVP only transcripts and numbers leave the machine.
 
 ### 2.6 Scoring
+
+**As built (v3):** `speaking/scoring.py`. The judge's band leads; the fluency rule can only lower Fluency & Coherence by half a band. See [GRADING.md](GRADING.md).
+
 
 - Stage A (rules): Fluency & Coherence = blend(rule band from fluency features, LLM coherence band). Pronunciation = rule band from GOP, intelligibility and prosody. Lexical Resource and Grammatical Range & Accuracy come from the LLM.
 - Report **ranges** (e.g. 5.0-5.5) whose width comes from judge spread and the amount of evidence. Label everything **experimental**.
@@ -240,7 +258,10 @@ Resolved (2026-11-26):
 - No teachers for the MVP (section 3).
 - The reference app's top line is an improved version of the learner's answer (2.8).
 
+- OpenRouter key: Haiku 5.5, Sonnet 5.5, Gemini models (incl. Hydrogen and 3.8 Flash) and Scribe v2 all work with structured output (Scribe: verbose JSON with word timings).
+- Judge: Haiku 5.5 (team decision, after a calibration check; see GRADING.md).
+
 Open:
 
-1. Confirm which models the OpenRouter key actually allows, and whether structured output works on each (first task of Phase 4; a quick test call settles it).
+1. Validity against official examiner-scored samples (GRADING.md, "Still to do").
 2. Who records the first test clips, and at which levels? Ideally a spread from beginner to strong speakers, mostly Bangladeshi.

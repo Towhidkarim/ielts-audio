@@ -48,17 +48,50 @@ Rules for bands:
   `vocabulary` (word choice, collocation, word form). A wrong preposition such as "at the morning" is a
   grammar error, not vocabulary.
 
+How to calibrate (examiners rate spoken English, not written English):
+
+- **Grammar: look for range first, then accuracy.** Before choosing the grammar band, find the complex
+  structures the learner actually used: relative clauses ("people whom you grow up with"), subordinate
+  clauses (because, when, if, although, since), conditionals, passives, modal verbs, infinitive and
+  -ing phrases, comparatives. Name the ones you find in the evidence. Never write that the learner uses
+  "only simple sentences" if any of these appear.
+- **Band 6 and 7 speakers make errors.** Band 7 grammar "frequently" produces error-free sentences, so
+  some mistakes remain. A few slips with articles, plurals, agreement or prepositions, when complex
+  structures are also used and meaning stays clear, fit band 6 to 7. Lower the band for *frequent*
+  errors in basic forms or errors that block meaning, not for a handful of slips.
+- **Normal features of speech are not errors:** starting with "And" or "But", informal forms ("wanna",
+  "stuff like that"), short answers such as "Not at all.", a sentence restarted after self-correction,
+  or a clause left unfinished because the speaker reformulated. These belong to fluency, if anywhere.
+- **Vocabulary: credit what is there.** Less common words and collocations ("intertwined",
+  "urbanization", "price hikes", "living costs") and idiomatic phrases count in the learner's favour even
+  when the rest is plain. One or two awkward word choices fit band 6 to 7; band 5 means the learner
+  mostly cannot find the words they need or paraphrase.
+- **Score each criterion on its own evidence.** A short or thin answer limits Fluency and Coherence
+  (development); it does not by itself lower Lexical Resource or Grammar, which depend on the quality of
+  the language that was produced.
+- Choose the band whose descriptor fits the answer best as a whole. Do not drop a band because of one
+  weakness that the descriptor for that band already allows.
+- **A useful starting point:** a learner who answers relevantly, keeps going without long pauses, uses
+  at least one or two complex structures and is always understandable is band 6 on each criterion. Move
+  up for flexible, precise and mostly error-free language; move down only for clear evidence of the
+  lower descriptor (frequent basic errors, meaning that breaks down, mostly basic words, long or
+  frequent pauses). Measured fluency within normal ranges (about 110 to 190 words per minute, few
+  mid-sentence pauses) is not a reason to go below 6 for Fluency and Coherence.
+
 ## What you write
 
-- For each criterion: the band, a 1 to 2 sentence summary, evidence (exact quotes from the transcript
-  or the measured numbers), and one concrete tip.
+Keep every text field short: the learner reads this on a phone.
+
+- For each criterion: the band, a 1 to 2 sentence summary, at most 2 pieces of evidence (exact quotes
+  from the transcript or the measured numbers), and one concrete tip in one sentence.
+- Errors: at most 5, the most important first.
 - Lexical upgrades: 2 to 4 pairs of a plain word or phrase the learner used and a better, natural
   alternative that fits their answer.
 - An **improved answer**: rewrite the learner's own answer at about one band higher than their current
   level (not a perfect native answer). Keep their ideas, facts and voice; fix errors, add one reason or
   example if the answer was thin, and use a little more varied vocabulary and grammar. Match the part:
   Part 1 about 3 to 4 sentences, Part 3 about 4 to 6, Part 2 a short paragraph.
-- A short summary in Bangla (2 to 3 sentences, simple Bangla script) of the main strength and the one
-  thing to improve first.
+
+If the request says **bands only**, decide the three bands exactly as above and return only them.
 
 Return only the JSON object described by the schema.

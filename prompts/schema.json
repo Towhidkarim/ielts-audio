@@ -4,66 +4,168 @@
     "fluency_coherence": {
       "type": "object",
       "properties": {
-        "band": {"type": "number"},
-        "summary": {"type": "string"},
-        "evidence": {"type": "array", "items": {"type": "string"}},
-        "tip": {"type": "string"}
+        "band": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tip": {
+          "type": "string"
+        }
       },
-      "required": ["band", "summary", "evidence", "tip"]
+      "required": [
+        "band",
+        "summary",
+        "evidence",
+        "tip"
+      ]
     },
     "lexical_resource": {
       "type": "object",
       "properties": {
-        "band": {"type": "number"},
-        "summary": {"type": "string"},
-        "evidence": {"type": "array", "items": {"type": "string"}},
-        "tip": {"type": "string"},
+        "band": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tip": {
+          "type": "string"
+        },
         "upgrades": {
           "type": "array",
           "items": {
             "type": "object",
-            "properties": {"from": {"type": "string"}, "to": {"type": "string"}},
-            "required": ["from", "to"]
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
           }
         }
       },
-      "required": ["band", "summary", "evidence", "tip", "upgrades"]
+      "required": [
+        "band",
+        "summary",
+        "evidence",
+        "tip",
+        "upgrades"
+      ]
     },
     "grammar": {
       "type": "object",
       "properties": {
-        "band": {"type": "number"},
-        "summary": {"type": "string"},
-        "evidence": {"type": "array", "items": {"type": "string"}},
-        "tip": {"type": "string"}
+        "band": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tip": {
+          "type": "string"
+        }
       },
-      "required": ["band", "summary", "evidence", "tip"]
+      "required": [
+        "band",
+        "summary",
+        "evidence",
+        "tip"
+      ]
     },
     "errors": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "quote": {"type": "string"},
-          "fix": {"type": "string"},
-          "category": {"type": "string", "enum": ["grammar", "vocabulary"]},
-          "type": {"type": "string"},
-          "explanation": {"type": "string"}
+          "quote": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "grammar",
+              "vocabulary"
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          }
         },
-        "required": ["quote", "fix", "category", "type", "explanation"]
+        "required": [
+          "quote",
+          "fix",
+          "category",
+          "type",
+          "explanation"
+        ]
       }
     },
     "task": {
       "type": "object",
       "properties": {
-        "on_topic": {"type": "boolean"},
-        "development": {"type": "string", "enum": ["minimal", "adequate", "well_developed"]},
-        "note": {"type": "string"}
+        "on_topic": {
+          "type": "boolean"
+        },
+        "development": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "adequate",
+            "well_developed"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
       },
-      "required": ["on_topic", "development", "note"]
+      "required": [
+        "on_topic",
+        "development",
+        "note"
+      ]
     },
-    "improved_answer": {"type": "string"},
-    "bangla_summary": {"type": "string"}
+    "improved_answer": {
+      "type": "string"
+    }
   },
-  "required": ["fluency_coherence", "lexical_resource", "grammar", "errors", "task", "improved_answer", "bangla_summary"]
+  "required": [
+    "fluency_coherence",
+    "lexical_resource",
+    "grammar",
+    "errors",
+    "task",
+    "improved_answer"
+  ]
 }

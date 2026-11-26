@@ -152,7 +152,7 @@ export interface Feedback {
   errors: LanguageError[]
   task: { on_topic: boolean; development: 'minimal' | 'adequate' | 'well_developed'; note: string }
   improved_answer: string
-  bangla_summary: string
+  bangla_summary?: string // made on demand (POST .../bangla)
 }
 
 export interface Grading {
@@ -162,7 +162,15 @@ export interface Grading {
     overall: { band: number; low: number; high: number; criteria_scored: number; criteria_total: number }
   }
   feedback?: Feedback
-  judge?: { models: string[]; samples: number; errors: string[]; latency_s: number[]; fallbacks: number }
+  judge?: {
+    models: string[]
+    samples: number
+    errors: string[]
+    latency_s: number[]
+    fallbacks: number
+    cost_usd?: number
+    tokens?: { in: number; cached: number; out: number }
+  }
   runtime_s?: number
 }
 

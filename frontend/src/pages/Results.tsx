@@ -251,6 +251,7 @@ function AnswerView({ detail, index }: { detail: TestDetail; index: number }) {
                 grading={g}
                 learnerText={r.intended?.text ?? r.verbatim.text}
                 onRegrade={() => api.regrade(testId, index).then(refresh)}
+                loadBangla={() => api.bangla(testId, index).then((r) => r.bangla_summary)}
               />
             ) : (
               <GradingPending />

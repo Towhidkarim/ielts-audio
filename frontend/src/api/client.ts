@@ -30,6 +30,8 @@ export const api = {
   answer: (id: string, index: number) => request<AnswerResponse>(`/tests/${id}/answers/${index}`),
   regrade: (id: string, index: number) =>
     request<AnswerState>(`/tests/${id}/answers/${index}/regrade`, { method: 'POST' }),
+  bangla: (id: string, index: number) =>
+    request<{ bangla_summary: string }>(`/tests/${id}/answers/${index}/bangla`, { method: 'POST' }),
   reanalyze: (id: string, index: number) =>
     request<AnswerState>(`/tests/${id}/answers/${index}/reanalyze`, { method: 'POST' }),
 

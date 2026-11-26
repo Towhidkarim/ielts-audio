@@ -2,8 +2,13 @@
 
     grade_answer(question, analysis_dict, judge) -> dict (saved as grading.json)
 
-The prompt, band descriptors, anchors and output schema live in prompts/ and are re-read on every
-call, so they can be edited without restarting. Only the transcript and numbers leave the machine.
+The prompt, band descriptors, anchors and output schemas live in prompts/ and are re-read on every
+call, so they can be edited without restarting.
+
+Cost/latency layout per answer: ONE request writes the full feedback; JUDGE_SAMPLES-1 more requests in
+parallel return only the three bands (a few tokens each). Bands are the median of all requests. The
+system prompt is identical across requests so the provider can cache it. The Bangla summary is made
+only when the learner asks for it (bangla_summary()).
 """
 from __future__ import annotations
 
@@ -73,9 +78,29 @@ def user_prompt(q: dict, a: dict) -> str:
     )
 
 
-def _one(judge: JudgeClient, system: str, user: str, schema: dict) -> dict:
-    r = judge.complete_json(system, user, schema, max_tokens=8000)
-    return {"data": r.data, "model": r.model, "latency_s": r.latency_s, "usage": r.usage}
+CRITERIA = ("fluency_coherence", "lexical_resource", "grammar")
+
+
+def _missing(data: dict, schema: dict) -> list[str]:
+    """Required top-level fields that are absent, plus criteria without a numeric band."""
+    miss = [k for k in schema.get("required", []) if k not in data]
+    for c in CRITERIA:
+        if c in data and not isinstance((data[c] or {}).get("band"), (int, float)):
+            miss.append(f"{c}.band")
+    return miss
+
+
+def _one(judge: JudgeClient, system: str, user: str, schema: dict, max_tokens: int, tries: int = 2) -> dict:
+    """One judge request whose reply must contain every required field (models occasionally drop one)."""
+    for attempt in range(tries):
+        r = judge.complete_json(system, user, schema, max_tokens=max_tokens)
+        miss = _missing(r.data, schema)
+        if not miss:
+            return {"data": r.data, "model": r.model, "latency_s": r.latency_s, "usage": r.usage}
+    raise JudgeError(f"reply missing {', '.join(miss)} after {tries} tries")
+
+
+BANDS_ONLY = "\n\nBands only: return just the three bands."
 
 
 def grade_answer(question: dict, analysis: dict, judge: JudgeClient, samples: int | None = None) -> dict:
@@ -87,23 +112,28 @@ def grade_answer(question: dict, analysis: dict, judge: JudgeClient, samples: in
         return {"status": "no_speech", "message": "No speech was detected in this answer.",
                 "runtime_s": 0.0}
 
-    system, user, schema = system_prompt(), user_prompt(question, analysis), json.loads(_read("schema.json"))
-    results, errors = [], []
-    with ThreadPoolExecutor(max_workers=n) as pool:
-        for fut in [pool.submit(_one, judge, system, user, schema) for _ in range(n)]:
+    system, user = system_prompt(), user_prompt(question, analysis)
+    full_schema, band_schema = json.loads(_read("schema.json")), json.loads(_read("schema_bands.json"))
+    full, checks, errors = None, [], []
+    with ThreadPoolExecutor(max_workers=max(n, 1)) as pool:
+        f_full = pool.submit(_one, judge, system, user, full_schema, 4000)
+        f_checks = [pool.submit(_one, judge, system, user + BANDS_ONLY, band_schema, 300) for _ in range(n - 1)]
+        try:
+            full = f_full.result()
+        except JudgeError as e:
+            errors.append(f"feedback: {e}")
+        for fut in f_checks:
             try:
-                results.append(fut.result())
+                checks.append(fut.result())
             except JudgeError as e:
-                errors.append(str(e))
-    if not results:
+                errors.append(f"band check: {e}")
+    if full is None:
         raise JudgeError("; ".join(errors) or "judge returned nothing")
+    results = [full] + checks
 
     samples_data = [r["data"] for r in results]
     bands = scoring.combine(samples_data, f)
-    # feedback text from the sample whose bands sit closest to the medians
-    med = {c: statistics.median(float(s[c]["band"]) for s in samples_data)
-           for c in ("fluency_coherence", "lexical_resource", "grammar")}
-    rep = min(samples_data, key=lambda s: sum(abs(float(s[c]["band"]) - m) for c, m in med.items()))
+    rep = full["data"]
 
     enough = scoring.enough_evidence(f)
     return {
@@ -115,7 +145,29 @@ def grade_answer(question: dict, analysis: dict, judge: JudgeClient, samples: in
         "feedback": rep,
         "judge": {"models": sorted({r["model"] for r in results}), "samples": len(results), "errors": errors,
                   "latency_s": [r["latency_s"] for r in results],
-                  "fallbacks": sum("fallback_from" in r["usage"] for r in results)},
+                  "fallbacks": sum("fallback_from" in r["usage"] for r in results),
+                  "cost_usd": round(sum(float(r["usage"].get("cost") or 0) for r in results), 6),
+                  "tokens": {"in": sum(int(r["usage"].get("prompt_tokens") or 0) for r in results),
+                             "cached": sum(int((r["usage"].get("prompt_tokens_details") or {}).get("cached_tokens")
+                                               or 0) for r in results),
+                             "out": sum(int(r["usage"].get("completion_tokens") or 0) for r in results)}},
         "transcript_sent": annotate(analysis["words"], f["pauses"]),
         "runtime_s": round(time.time() - t0, 2),
     }
+
+
+BANGLA_SCHEMA = {"type": "object", "properties": {"bangla_summary": {"type": "string"}}, "required": ["bangla_summary"]}
+
+
+def bangla_summary(feedback: dict, judge: JudgeClient) -> str:
+    """Short Bangla summary of the English feedback, made on demand (one small request)."""
+    parts = []
+    for c, title in (("fluency_coherence", "Fluency and coherence"), ("lexical_resource", "Vocabulary"),
+                     ("grammar", "Grammar")):
+        fb = feedback.get(c) or {}
+        parts.append(f"{title}: {fb.get('summary', '')} Tip: {fb.get('tip', '')}")
+    task = feedback.get("task") or {}
+    if task.get("note"):
+        parts.append(f"Task: {task['note']}")
+    r = judge.complete_json(_read("bangla.md"), "Feedback:\n" + "\n".join(parts), BANGLA_SCHEMA, max_tokens=600)
+    return str(r.data.get("bangla_summary", "")).strip()

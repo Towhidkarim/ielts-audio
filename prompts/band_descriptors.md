@@ -22,6 +22,8 @@ scores. Edit freely; the judge reads this file at runtime.
   coherence.
 - **3**: Speaks with long pauses; limited ability to link simple sentences; gives only simple responses
   and is frequently unable to convey a basic message.
+- **2**: Pauses lengthily before most words; little communication possible.
+- **1**: No communication possible; no rateable language.
 
 ## Lexical Resource
 
@@ -40,6 +42,8 @@ scores. Edit freely; the judge reads this file at runtime.
   word choice; rarely attempts paraphrase.
 - **3**: Uses simple vocabulary to convey personal information; insufficient vocabulary for less familiar
   topics.
+- **2**: Only produces isolated words or memorised utterances.
+- **1**: No communication possible; no rateable language.
 
 ## Grammatical Range and Accuracy
 
@@ -57,3 +61,5 @@ scores. Edit freely; the judge reads this file at runtime.
   rare; errors are frequent and may lead to misunderstanding.
 - **3**: Attempts basic sentence forms with limited success, or relies on apparently memorised
   utterances; makes numerous errors except in memorised expressions.
+- **2**: Cannot produce basic sentence forms.
+- **1**: No communication possible; no rateable language.

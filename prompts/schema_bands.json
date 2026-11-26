@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "fluency_coherence": {
+      "type": "object",
+      "properties": {
+        "band": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "band"
+      ]
+    },
+    "lexical_resource": {
+      "type": "object",
+      "properties": {
+        "band": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "band"
+      ]
+    },
+    "grammar": {
+      "type": "object",
+      "properties": {
+        "band": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "band"
+      ]
+    }
+  },
+  "required": [
+    "fluency_coherence",
+    "lexical_resource",
+    "grammar"
+  ]
+}

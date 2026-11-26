@@ -1,7 +1,7 @@
 """Pick the judge provider from config.
 
 Environment (.env):
-  JUDGE_PROVIDER = gemini | openrouter      (default: gemini)
+  JUDGE_PROVIDER = openrouter | gemini      (default: openrouter)
   JUDGE_MODEL    = provider-specific model id (default per provider below)
   GEMINI_API_KEY / OPENROUTER_API_KEY
 """
@@ -21,7 +21,7 @@ PROVIDERS = {
 }
 
 
-FALLBACK_DEFAULTS = {"gemini": "gemini-3.8-flash"}
+FALLBACK_DEFAULTS = {"gemini": "gemini-3.8-flash", "openrouter": "anthropic/claude-sonnet-5.5"}
 
 
 class FallbackJudge(JudgeClient):
@@ -48,7 +48,7 @@ class FallbackJudge(JudgeClient):
 def get_judge(provider: str | None = None, model: str | None = None, with_fallback: bool = True) -> JudgeClient:
     """JUDGE_FALLBACK_MODEL (default per provider; "none" disables) is used when the primary fails."""
     load_dotenv()
-    provider = (provider or os.environ.get("JUDGE_PROVIDER") or "gemini").lower()
+    provider = (provider or os.environ.get("JUDGE_PROVIDER") or "openrouter").lower()
     if provider not in PROVIDERS:
         raise ValueError(f"unknown JUDGE_PROVIDER {provider!r}; choose from {sorted(PROVIDERS)}")
     cls, key_var, default_model = PROVIDERS[provider]

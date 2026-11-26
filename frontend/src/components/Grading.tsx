@@ -33,12 +33,28 @@ export function GradingView({
   grading,
   learnerText,
   onRegrade,
+  loadBangla,
 }: {
   grading: GradingT
   learnerText: string
   onRegrade: () => void
+  loadBangla: () => Promise<string>
 }) {
   const [bangla, setBangla] = useState(false)
+  const [bn, setBn] = useState<{ text?: string; loading?: boolean; error?: string }>({})
+
+  const toggleBangla = () => {
+    const open = !bangla
+    setBangla(open)
+    if (!open || bn.text || bn.loading) return
+    const cached = grading.feedback?.bangla_summary
+    if (cached) return setBn({ text: cached })
+    setBn({ loading: true })
+    loadBangla().then(
+      (text) => setBn({ text }),
+      (e: unknown) => setBn({ error: e instanceof Error ? e.message : String(e) }),
+    )
+  }
 
   if (grading.status === 'error' || grading.status === 'no_speech') {
     return (
@@ -80,15 +96,21 @@ export function GradingView({
         </div>
         <div className="flex items-center gap-2">
           <Badge tone="amber">Experimental</Badge>
-          <Button variant={bangla ? 'primary' : 'secondary'} size="sm" onClick={() => setBangla((b) => !b)}>
+          <Button variant={bangla ? 'primary' : 'secondary'} size="sm" onClick={toggleBangla}>
             <Languages className="size-4" /> বাংলা
           </Button>
         </div>
       </div>
 
-      {bangla && fb.bangla_summary && (
+      {bangla && (
         <div className="rounded-xl bg-slate-50 p-4 text-[15px] leading-7 text-slate-700" lang="bn">
-          {fb.bangla_summary}
+          {bn.loading && (
+            <span className="inline-flex items-center gap-2 text-sm text-slate-500">
+              <Spinner /> বাংলায় সারসংক্ষেপ তৈরি হচ্ছে…
+            </span>
+          )}
+          {bn.error && <span className="text-sm text-rose-600">Couldn't make the Bangla summary: {bn.error}</span>}
+          {bn.text}
         </div>
       )}
 

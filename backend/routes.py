@@ -104,6 +104,26 @@ def regrade(test_id: str, index: int):
     return store.get_status(test_id, index)
 
 
+@router.post("/tests/{test_id}/answers/{index}/bangla")
+def bangla(test_id: str, index: int):
+    """Bangla summary of the feedback, made on first request and stored in grading.json."""
+    from speaking.judge import JudgeError, get_judge
+    from speaking.judge.grader import bangla_summary
+
+    _test_or_404(test_id)
+    g = store.load_grading(test_id, index)
+    if not g or not g.get("feedback"):
+        raise HTTPException(404, "this answer has no feedback yet")
+    fb = g["feedback"]
+    if not fb.get("bangla_summary"):
+        try:
+            fb["bangla_summary"] = bangla_summary(fb, get_judge())
+        except JudgeError as e:
+            raise HTTPException(502, f"could not make the Bangla summary: {e}") from e
+        store.save_grading(test_id, index, g)
+    return {"bangla_summary": fb["bangla_summary"]}
+
+
 @router.post("/tests/{test_id}/answers/{index}/reanalyze")
 def reanalyze(test_id: str, index: int):
     _test_or_404(test_id)
